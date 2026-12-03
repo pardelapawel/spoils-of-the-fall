@@ -525,7 +525,7 @@ const ROSTERS = window.ROSTERS || {};
 const isText = r => typeof r === "string" && r.trim() && !/^https:\/\/\S+$/.test(r.trim());
 const rosterOf = w => isText(w.roster) ? w.roster : (ROSTERS[w.id] || "");
 const SECTIONS = { heroes: "Heroes", henchmen: "Henchmen", "hired swords": "Hired swords", log: "Log" };
-const STATS = ["M", "WS", "BS", "S", "T", "W", "I", "A", "Ld"];
+const STATS = ["M", "WS", "BS", "S", "T", "W", "I", "A", "Ld", "Sv"];
 function parseRoster(text) {
   const r = { info: [], groups: [], log: [] };
   let group = null, f = null;
@@ -547,9 +547,12 @@ function parseRoster(text) {
   return r;
 }
 function profileHtml(v) {
-  const vals = {}; String(v).replace(/([A-Za-z]{1,2})\s*(\d+\+?)/g, (_, k, n) => { vals[k.toUpperCase() === "LD" ? "Ld" : k.toUpperCase()] = n; });
+  // tokens like M4, S4(5), A1(2), Sv5+, Sv5+/5+
+  const vals = {};
+  String(v).split(/[\s,]+/).forEach(t => { const m = t.match(/^(WS|BS|LD|SV|M|S|T|W|I|A)(\d.*)$/i); if (m) vals[STATS.find(k => k.toUpperCase() === m[1].toUpperCase())] = m[2]; });
   if (!STATS.some(k => vals[k])) return `<dd>${esc(v)}</dd>`;
-  return `<dd class="prof"><table><tr>${STATS.map(k => `<th>${k}</th>`).join("")}</tr><tr>${STATS.map(k => `<td>${esc(vals[k] || "–")}</td>`).join("")}</tr></table></dd>`;
+  const cols = STATS.filter(k => k !== "Sv" || vals.Sv);
+  return `<dd class="prof"><table><tr>${cols.map(k => `<th>${k}</th>`).join("")}</tr><tr>${cols.map(k => `<td>${esc(vals[k] || "–")}</td>`).join("")}</tr></table></dd>`;
 }
 function fighterHtml(f) {
   const rows = f.lines.map(([k, v]) => /^profile$/i.test(k) ? `<dt>Profile</dt>${profileHtml(v)}` : `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");

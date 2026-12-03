@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700&family=Space+Mono&display=swap">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -164,7 +164,7 @@
         <p>Only when both players agree before the game:</p>
         <ul>
           <li>The <a href="#weather">weather table</a>.</li>
-          <li>Random encounters.</li>
+          <li>Random encounters: <a href="https://mordheimer.net/docs/optional-rules/random-happenings" target="_blank" rel="noopener">Random Happenings</a> on mordheimer.net.</li>
           <li>Choose your scenario instead of rolling. Especially recommended: Tainted Corpse, Man Hunt, Traces to Empire and Last Orders.</li>
         </ul>
 
@@ -297,7 +297,7 @@
       <label class="f full" for="r_text">Roster<textarea id="r_text" rows="18" spellcheck="false"></textarea></label>
       <details class="full help"><summary>How to write it</summary>
         <p>Lines starting with <code># </code> start a section: <code># Heroes</code>, <code># Henchmen</code>, <code># Hired swords</code> or <code># Log</code>.
-        A fighter starts with <code>Name | Type</code> (add <code>x3</code> for a group), followed by lines like <code>Gear:</code>, <code>Skills:</code>, <code>Injuries:</code>, <code>Notes:</code>, <code>XP:</code> or <code>Profile: M4 WS3 BS3 S3 T3 W1 I3 A1 Ld7</code>. Leave an empty line between fighters.
+        A fighter starts with <code>Name | Type</code> (add <code>x3</code> for a group), followed by lines like <code>Gear:</code>, <code>Skills:</code>, <code>Injuries:</code>, <code>Notes:</code>, <code>XP:</code> or <code>Profile: M4 WS3 BS3 S3 T3 W1 I3 A1 Ld7 Sv5+</code> (values like <code>S4(5)</code> are fine). Leave an empty line between fighters.
         Lines before the first section, such as <code>Rules:</code>, <code>Stored:</code>, <code>Treasury:</code> or <code>Wyrdstone:</code>, describe the whole warband. Anything under <code># Log</code> is shown as plain text.</p></details>
       <div class="err full" id="r_err" role="alert"></div>
     </div>
@@ -308,11 +308,11 @@
 <datalist id="factions"><option>Mercenaries (Reikland)</option><option>Mercenaries (Middenheim)</option><option>Mercenaries (Marienburg)</option><option>Witch Hunters</option><option>Sisters of Sigmar</option><option>Undead</option><option>Cult of the Possessed</option><option>Skaven</option><option>Orcs &amp; Goblins</option><option>Dwarf Treasure Hunters</option><option>Beastmen Raiders</option></datalist>
 <datalist id="scenarios"><option>Defend the Find</option><option>Skirmish</option><option>Wyrdstone Hunt</option><option>Breakthrough</option><option>Street Fight</option><option>Chance Encounter</option><option>Hidden Treasure</option><option>Occupy</option><option>Surprise Attack</option><option>Spawn Hunting</option><option>Traces to Empire</option></datalist>
 
-<script src="data/config.js?v=8"></script>
-<script src="data/districts.js?v=8"></script>
-<script src="data/campaign.js?v=8"></script>
-<script src="data/rosters.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="data/config.js?v=9"></script>
+<script src="data/districts.js?v=9"></script>
+<script src="data/campaign.js?v=9"></script>
+<script src="data/rosters.js?v=9"></script>
+<script src="app.js?v=9"></script>
 <!-- Visit counts on wiedzmin.goatcounter.com, listed as /spoils-of-the-fall so they don't mix with dlugobrody.eu's own front page. -->
 <script>window.goatcounter = { path: function (p) { var path = location.pathname; return "/spoils-of-the-fall" + (path === "/" ? "" : path); } };</script>
 <script data-goatcounter="https://wiedzmin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
