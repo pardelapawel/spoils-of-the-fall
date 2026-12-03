@@ -241,24 +241,30 @@ First battle, against Spectaculum Incendium, went really well: +145 gold (includ
 Second battle, against the Order of the Red Vigil, went as badly as expected. But Wolf managed to kill the vampire lord Ezekiel in a fair 3 vs 1. Shortly after, all his friends were dead (they were only pretending, being scared) and the Stormravens made a tactical retreat. We found 3 wyrdstones and a jewelled sword and dagger. Legolas wanted too much money, so we were left with +40. Bought: crossbow and mace for Frost (28), sold the jewelled sword (+10), hired warrior Siegfried with weapons from Frost (25). Total: 43.`,
 
 "shadow-claws": `Rules: Cult of the Possessed. Only partly filled in on Miro.
+Profiles: Starting profiles from mordheimer.net, guessed. Advances, mutations and armour saves not included.
 
 # Heroes
 Y'tan | Magister
+Profile: M4 WS4 BS4 S3 T3 W1 I3 A1 Ld8
 Gear: Axe
 
 Djupare | Possessed
+Profile: M5 WS4 BS0 S4 T4 W2 I4 A2 Ld7
 Gear: Blackblood
 Skills: Fear
 
 Moln | Possessed
+Profile: M5 WS4 BS0 S4 T4 W2 I4 A2 Ld7
 Gear: Great claw
 Skills: Fear
 
 Vag | Mutant
+Profile: M4 WS3 BS3 S3 T3 W1 I3 A1 Ld7
 Gear: Armour, shield, sword
 
 # Henchmen
 Mörker | Beastman x1
+Profile: M4 WS4 BS3 S3 T4 W2 I3 A1 Ld7
 Gear: Two-handed weapon, armour`,
 
 "ashen-oath": `Rules: Dwarf Treasure Hunters. Hard Head, Armour use, Hate Orcs & Goblins, Grudgebearers, Incomparable Miners, Hard to Kill.
@@ -312,5 +318,6 @@ Gear: Crossbow, dagger
 XP: 2`
 };
 window.ROSTER_SOURCES = {
+  "shadow-claws": "Copied from the Miro board, 3 Dec 2026. Profiles guessed from the mordheimer.net starting profiles.",
   "red-vigil": "From the Rosterheim export (first page only), 3 Dec 2026. Zombie and Dire Wolves still from Miro."
 };
