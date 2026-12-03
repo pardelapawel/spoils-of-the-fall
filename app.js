@@ -572,9 +572,12 @@ function rosterHtml(w) {
   const src = isText(w.roster) ? "" : `<p class="hint src">${esc((window.ROSTER_SOURCES || {})[w.id] || "Copied from the Miro board, 3 Dec 2026.")}</p>`;
   return `<article class="roster" id="roster-${esc(w.id)}">${head}${info}${groups}${log}${src}</article>`;
 }
+/* alphabetical, ignoring a leading "The" */
+const nameKey = w => String(w.name || "").replace(/^the\s+/i, "");
+const byName = list => [...list].sort((a, b) => nameKey(a).localeCompare(nameKey(b), undefined, { sensitivity: "base" }));
 function renderRosters() {
   const pick = $("rosterPick").value;
-  const list = C.warbands.filter(w => !pick || w.id === pick);
+  const list = byName(C.warbands).filter(w => !pick || w.id === pick);
   $("rosters").innerHTML = list.map(rosterHtml).join("") || `<p class="hint">No warbands yet.</p>`;
   $("rosters").querySelectorAll("[data-roster]").forEach(b => b.onclick = () => openRoster(b.dataset.roster));
 }
@@ -636,13 +639,13 @@ function renderHeader() {
     ? `<b>House rule:</b> every warband starts at ${esc(HOUSE_START.map(id => DIST[id].name).join(" / "))} instead of a gate, so the rich districts come into reach sooner. A battle may be fought there, in a district a warband has already fought in, or in any district next to those.`
     : `We play the rules as written: each warband's first game is at a gate.`;
 }
-function fillSelect(sel, first) {
+function fillSelect(sel, first, list = C.warbands) {
   const cur = sel.value;
-  sel.innerHTML = `<option value="">${first}</option>` + C.warbands.map(w => `<option value="${esc(w.id)}">${esc(w.name)}</option>`).join("");
+  sel.innerHTML = `<option value="">${first}</option>` + list.map(w => `<option value="${esc(w.id)}">${esc(w.name)}</option>`).join("");
   sel.value = WB[cur] ? cur : "";
 }
 function renderAll() {
-  fillSelect($("reachSel"), "everyone"); fillSelect($("filterWb"), "all warbands"); fillSelect($("rosterPick"), "all warbands");
+  fillSelect($("reachSel"), "everyone"); fillSelect($("filterWb"), "all warbands"); fillSelect($("rosterPick"), "all warbands", byName(C.warbands));
   reachFor = $("reachSel").value;
   renderHeader(); renderLegend(); drawMap(); renderDossier(); renderStandings(); renderMatrix(); renderGames(); renderRosters();
 }
