@@ -76,9 +76,6 @@ Special rules: Fear
 Value: 48 gc
 XP: 4
 
-Zombie | Zombie x1
-Notes: Not in the Rosterheim export yet, kept from Miro
-
 Barons Black Bones | Dire Wolf x2
 Notes: Not in the Rosterheim export yet, kept from Miro`,
 
@@ -319,5 +316,5 @@ XP: 2`
 };
 window.ROSTER_SOURCES = {
   "shadow-claws": "Copied from the Miro board, 3 Dec 2026. Profiles guessed from the mordheimer.net starting profiles.",
-  "red-vigil": "From the Rosterheim export (first page only), 3 Dec 2026. Zombie and Dire Wolves still from Miro."
+  "red-vigil": "From the Rosterheim export (first page only), 3 Dec 2026. Dire Wolves still from Miro."
 };
