@@ -66,10 +66,18 @@ function fetchT(url, opts = {}, ms = 25000) {
   const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
   return fetch(url, { ...opts, signal: ac.signal }).finally(() => clearTimeout(t));
 }
+/* Reading is safe to repeat. Google's script sometimes leaves a request hanging,
+   while a fresh one answers in a few seconds, so give each try 10 s and try 3 times. */
 async function apiLoad() {
-  const r = await fetchT(API, { cache: "no-store" });
-  if (!r.ok) throw new Error("The sheet answered " + r.status);
-  return r.json();
+  let last;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetchT(API, { cache: "no-store" }, 10000);
+      if (!r.ok) throw new Error("The sheet answered " + r.status);
+      return await r.json();
+    } catch (e) { last = e; if (i < 2) banner("The campaign sheet is slow to answer. Trying again…"); }
+  }
+  throw last;
 }
 async function apiSave(action, data, pw = password) {
   let r;
