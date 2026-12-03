@@ -1,10 +1,11 @@
 // Rosters as they were on the Miro board on 3 Dec 2026.
-// Red Vigil updated from its Rosterheim export (first page only), 3 Dec 2026.
+// Red Vigil from its Rosterheim export, 3 Dec 2026.
 // Profiles copied where the Miro roster had them filled in.
 // Used for any warband whose roster has not been edited on the site yet.
 // Format: see the "Edit roster" dialog on the Warbands page.
 window.ROSTERS = {
 "red-vigil": `Rules: Undead (Blood Dragon). Death is no excuse for surrender.
+Treasury: 39 gc
 Stored: 3 crossbows, 1 morning star
 Wyrdstone: 3 shards
 
@@ -15,7 +16,6 @@ Gear: Dagger, club / mace / hammer, heavy armour, shield
 Skills: Red Fury
 Special rules: Fear, Immune to Psychology, Immune to Poison, No Pain, Martial Prowess, Eternally Brave, Honour, Warrior Code, Men-at-arms
 Injuries: Arm wound (light)
-Value: 168 gc
 XP: 32
 
 Malachai the Red | Necromancer
@@ -24,7 +24,6 @@ Gear: Dagger, club / mace / hammer, bow, lucky charm, sword
 Skills: Sorcery
 Special rules: Necromancy
 Spells: Spell of Doom
-Value: 68 gc
 XP: 11
 
 Wanda Wurst | Dreg
@@ -32,7 +31,7 @@ Profile: M4 WS3 BS2 S3 T3 W2 I3 A1 Ld7 Sv6+
 Gear: Dagger, halberd, light armour, helmet
 Skills: Mighty Blow
 Special rules: Men-at-arms
-Value: 55 gc
+Notes: Fell into a well; misses a game
 XP: 5
 
 Wendel "Flathead" Wurst | Dreg
@@ -40,7 +39,6 @@ Profile: M4 WS4 BS2 S3 T3 W1 I3 A1 Ld7 Sv5+
 Gear: Dagger, shield, helmet, light armour, spear
 Skills: Mighty Blow
 Special rules: Men-at-arms
-Value: 55 gc
 XP: 5
 
 Wandel "Conehead" Wurst | Dreg
@@ -48,36 +46,54 @@ Profile: M4 WS3 BS2 S3 T3 W2 I3 A1 Ld7 Sv5+
 Gear: Dagger, club / mace / hammer, shield, helmet, light armour
 Skills: Mighty Blow
 Special rules: Men-at-arms
-Value: 48 gc
 XP: 4
 
 # Henchmen
 Skull Stick | Ghoul x1
 Profile: M4 WS3 BS2 S3 T4 W1 I3 A2 Ld5
 Special rules: Fear
-Value: 46 gc
 XP: 3
 
 Right Skull | Ghoul x1
 Profile: M4 WS3 BS2 S3 T4 W1 I3 A2 Ld5
 Special rules: Fear
-Value: 48 gc
 XP: 4
 
 Left Skull | Ghoul x1
 Profile: M4 WS3 BS2 S3 T4 W1 I3 A2 Ld5
 Special rules: Fear
-Value: 46 gc
 XP: 3
 
 Running Bone | Ghoul x1
 Profile: M4 WS2 BS2 S4 T4 W1 I3 A2 Ld5
 Special rules: Fear
-Value: 48 gc
 XP: 4
 
-Barons Black Bones | Dire Wolf x2
-Notes: Not in the Rosterheim export yet, kept from Miro`,
+Power Point | Ghoul x1
+Profile: M4 WS2 BS2 S3 T4 W1 I3 A2 Ld6
+Special rules: Fear
+XP: 4
+
+Jaw | Ghoul x1
+Profile: M4 WS2 BS2 S3 T4 W1 I3 A3 Ld5
+Special rules: Fear
+XP: 2
+
+Fist | Ghoul x1
+Profile: M4 WS2 BS2 S3 T4 W1 I3 A2 Ld5
+Special rules: Fear
+XP: 1
+
+Dire Wolves | Dire Wolf x2
+Profile: M9 WS3 BS0 S4 T3 W1 I2 A1 Ld4
+Special rules: Charge, May not run, Fear, Immune to Psychology, Immune to Poison, Do not gain experience, No Pain
+
+# Hired swords
+Dark Elf Assassin | Hired Sword
+Profile: M5 WS5 BS5 S4 T4 W1 I7 A1 Ld8 Sv6+
+Gear: Sword, dagger, repeater crossbow, dark venom, light armour, elven cloak
+Special rules: Perfect Killer, Kindred Hatred
+XP: 0`,
 
 "spectaculum": `Rules: Witch Hunters
 # Heroes
@@ -316,5 +332,5 @@ XP: 2`
 };
 window.ROSTER_SOURCES = {
   "shadow-claws": "Copied from the Miro board, 3 Dec 2026. Profiles guessed from the mordheimer.net starting profiles.",
-  "red-vigil": "From the Rosterheim export (first page only), 3 Dec 2026. Dire Wolves still from Miro."
+  "red-vigil": "From the Rosterheim export, 3 Dec 2026. Rating 173, 15 members."
 };
