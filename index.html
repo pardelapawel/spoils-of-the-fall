@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spoils of the Fall</title>
+<meta name="description" content="Mordheim campaign hub: district map, standings, who faced whom and the battle chronicle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700&family=Space+Mono&display=swap">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mk-comet" viewBox="0 0 24 24"><circle cx="16.5" cy="7.5" r="3" class="fill"/><path d="M14.3 9.7 4 20M15.2 10.6 7.5 21M13.4 8.8 3 17"/></symbol>
+    <symbol id="mk-fish" viewBox="0 0 24 24"><path d="M3 12c3-4 9-5 13-1l4-3v8l-4-3c-4 4-10 3-13-1z"/><circle cx="7" cy="11.5" r=".9" class="fill"/><path d="M9 9.5l1 4"/></symbol>
+    <symbol id="mk-gate" viewBox="0 0 24 24"><path d="M5 21V10a7 7 0 0 1 14 0v11"/><path d="M9 21v-7h6v7M5 21h14"/></symbol>
+  </defs>
+</svg>
+
+<header class="top"><div class="wrap">
+  <div class="brand"><h1 id="campaignName">Spoils of the Fall</h1><span class="sub" id="campaignLine">A Mordheim campaign</span></div>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#map">Map</a><a href="#standings">Standings</a><a href="#matchups">Who faced whom</a><a href="#chronicle">Chronicle</a><a href="#rules">Rules</a>
+  </nav>
+  <div class="row">
+    <button class="btn" id="settingsBtn" type="button" hidden>Campaign settings</button>
+    <button class="btn" id="lockBtn" type="button" hidden>Unlock editing</button>
+    <button class="btn primary" id="newGameBtn" type="button">Log a game</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <div class="banner" id="banner" role="status" hidden></div>
+  <div class="hero" id="map">
+    <div class="mapcol">
+      <div class="maptools">
+        <label class="f inline" for="reachSel">Where can
+          <select id="reachSel"><option value="">everyone</option></select> fight?</label>
+        <div class="key">
+          <span><i class="frame red"></i>Foothold (won here)</span>
+          <span><i class="frame black"></i>Explored (lost here)</span>
+          <span><svg class="ico"><use href="#mk-fish"/></svg>Hard fought</span>
+          <span><svg class="ico"><use href="#mk-comet"/></svg>Wyrdstone</span>
+        </div>
+      </div>
+      <div class="mapbox">
+        <svg id="citymap" viewBox="0 0 1000 650" role="img" aria-label="Map of Mordheim districts with warband tokens"></svg>
+      </div>
+      <div class="legend" id="legend" aria-label="Warband colours"></div>
+    </div>
+    <aside class="dossier" id="dossier" aria-live="polite"></aside>
+  </div>
+
+  <section class="block" id="standings">
+    <div class="sechead"><h2>Standings</h2>
+      <p>Territory points: 1 per district you control, 3 per Hard Fought district. Only districts held through the final round count.</p>
+      <button class="btn small editonly" id="addWbBtn" type="button">Add warband</button></div>
+    <div class="tablewrap"><table class="standings">
+      <thead><tr><th>#</th><th data-sort="name">Warband</th><th data-sort="player">Player</th><th class="num" data-sort="games">Games</th><th class="num" data-sort="w">W</th><th class="num" data-sort="l">L</th><th class="num" data-sort="footholds">Footholds</th><th class="num" data-sort="controls">Controls</th><th class="num" data-sort="points">Points</th><th class="num" data-sort="rating">Rating</th></tr></thead>
+      <tbody id="standingsBody"></tbody>
+    </table></div>
+  </section>
+
+  <section class="block" id="matchups">
+    <div class="sechead"><h2>Who faced whom</h2><p>Read across: how many times the row's warband won (W) or lost (L) against the column's. Aim to face everyone once before any rematch.</p></div>
+    <div class="tablewrap"><table class="matrix" id="matrix"></table></div>
+    <p class="hint" id="unplayed"></p>
+  </section>
+
+  <section class="block" id="chronicle">
+    <div class="sechead"><h2>Chronicle</h2><p>Every game, newest first. Copy a report straight into Discord.</p>
+      <label class="f inline" for="filterWb">Show <select id="filterWb"><option value="">all warbands</option></select></label></div>
+    <div class="chron" id="games"></div>
+  </section>
+
+  <section class="block" id="rules">
+    <div class="sechead"><h2>Rules at a glance</h2><p>From the campaign rules on mordheim-map.com, plus our house notes.</p></div>
+    <div class="ref">
+      <div class="card"><h3>Where you may fight</h3>
+        <p id="houseRule"></p>
+        <p>Rules as written, for reference: first game at a gate, then only along a path from a gate through districts you have fought in. Entering through a gate where you have no foothold costs 5 gc.</p></div>
+      <div class="card"><h3>Footholds and control</h3>
+        <p>Win in a district and you gain a foothold there. The beaten warband loses its foothold. A warband that is the only one with a foothold controls the district and gets its benefit.</p>
+        <p>Hard Fought districts give their benefit only to the controller.</p></div>
+      <div class="card"><h3>Fighting over a district</h3>
+        <p><b>One side controls it:</b> play Scenario 9, Surprise Attack. The controller defends. If the defender wins, its leader gets +1 Ld for battles there.</p>
+        <p><b>Both have a foothold:</b> play Scenario 1, Defend the Find. The winner gets +1 Experience for its leader, a Hero or a Henchman group.</p></div>
+      <div class="card"><h3>After the game</h3><ol>
+        <li>Serious injuries for Heroes out of action. Henchmen die on 1–2.</li>
+        <li>Experience and advances.</li>
+        <li>Exploration. Winner in a wyrdstone district adds 1D3 shards.</li>
+        <li>Sell wyrdstone, then trade and hire.</li>
+        <li>Log the game here and add your report.</li>
+      </ol></div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">District data and map layout after <a href="https://mordheim-map.com/" target="_blank" rel="noopener">mordheim-map.com</a>. Mordheim is © Games Workshop; this is an unofficial fan page.</div></footer>
+
+<dialog id="gameDlg">
+  <form id="gameForm" novalidate>
+    <div class="dh"><h2 id="gameDlgTitle">Log a game</h2><button class="btn small" type="button" data-close>Close</button></div>
+    <div class="db">
+      <label class="f" for="g_date">Date played<input id="g_date" type="date"></label>
+      <label class="f" for="g_district">District<select id="g_district"></select></label>
+      <fieldset class="full"><legend>Warbands in the fight</legend><div class="checks" id="g_wbs"></div></fieldset>
+      <div class="advice full" id="g_advice" aria-live="polite"></div>
+      <label class="f" for="g_scenario">Scenario<input id="g_scenario" list="scenarios" placeholder="Skirmish"></label>
+      <label class="f" for="g_winner">Winner<select id="g_winner"><option value="">Draw</option></select></label>
+      <label class="f full" for="g_result">How it ended<input id="g_result" maxlength="140" placeholder="Stormravens routed voluntarily"></label>
+      <fieldset class="full"><legend>Reports</legend>
+        <div class="reports" id="g_reports"></div>
+        <button class="btn small" type="button" id="g_addReport">Add a report</button></fieldset>
+      <div class="err full" id="g_err" role="alert"></div>
+    </div>
+    <div class="df">
+      <button class="btn danger" type="button" id="g_delete" hidden>Delete game</button>
+      <span class="spacer"></span>
+      <button class="btn" type="button" data-close>Close</button>
+      <button class="btn primary" type="submit" id="g_submit">Save game</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="pwDlg">
+  <form id="pwForm" novalidate>
+    <div class="dh"><h2>Unlock editing</h2><button class="btn small" type="button" data-close>Close</button></div>
+    <div class="db one">
+      <p class="hint">Anyone can look. To log games or fix mistakes, enter the group password. Ask the organiser if you don't have it.</p>
+      <label class="f" for="pw_in">Group password<input id="pw_in" type="password" autocomplete="current-password"></label>
+      <div class="err" id="pw_err" role="alert"></div>
+    </div>
+    <div class="df"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit" id="pw_submit">Unlock</button></div>
+  </form>
+</dialog>
+
+<dialog id="wbDlg">
+  <form id="wbForm" novalidate>
+    <div class="dh"><h2 id="wbDlgTitle">Edit warband</h2><button class="btn small" type="button" data-close>Close</button></div>
+    <div class="db">
+      <label class="f" for="w_name">Warband name<input id="w_name" maxlength="120"></label>
+      <label class="f" for="w_faction">Warband type<input id="w_faction" maxlength="80" list="factions"></label>
+      <label class="f" for="w_player">Player<input id="w_player" maxlength="60"></label>
+      <label class="f" for="w_rating">Warband rating<input id="w_rating" type="number" min="0" max="999"></label>
+      <label class="f" for="w_token">Map token<select id="w_token"></select></label>
+      <label class="f" for="w_color">Colour on the map<input id="w_color" type="color"></label>
+      <div class="tokpreview full" id="w_tokpreview"></div>
+      <div class="err full" id="w_err" role="alert"></div>
+    </div>
+    <div class="df">
+      <button class="btn danger" type="button" id="w_delete" hidden>Delete warband</button>
+      <span class="spacer"></span>
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn primary" type="submit" id="w_submit">Save warband</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="setDlg">
+  <form id="setForm" novalidate>
+    <div class="dh"><h2>Campaign settings</h2><button class="btn small" type="button" data-close>Close</button></div>
+    <div class="db">
+      <label class="f full" for="s_name">Campaign name<input id="s_name" maxlength="120"></label>
+      <fieldset class="full"><legend>Where every warband starts (house rule). Leave all unticked to use the gates, as written.</legend><div class="checks cols" id="s_start"></div></fieldset>
+      <div class="err full" id="s_err" role="alert"></div>
+    </div>
+    <div class="df"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit" id="s_submit">Save settings</button></div>
+  </form>
+</dialog>
+<datalist id="factions"><option>Mercenaries (Reikland)</option><option>Mercenaries (Middenheim)</option><option>Mercenaries (Marienburg)</option><option>Witch Hunters</option><option>Sisters of Sigmar</option><option>Undead</option><option>Cult of the Possessed</option><option>Skaven</option><option>Orcs &amp; Goblins</option><option>Dwarf Treasure Hunters</option><option>Beastmen Raiders</option></datalist>
+<datalist id="scenarios"><option>Defend the Find</option><option>Skirmish</option><option>Wyrdstone Hunt</option><option>Breakthrough</option><option>Street Fight</option><option>Chance Encounter</option><option>Hidden Treasure</option><option>Occupy</option><option>Surprise Attack</option><option>Spawn Hunting</option><option>Traces to Empire</option></datalist>
+
+<script src="data/config.js?v=5"></script>
+<script src="data/districts.js?v=5"></script>
+<script src="data/campaign.js?v=5"></script>
+<script src="app.js?v=5"></script>
+</body>
+</html>
