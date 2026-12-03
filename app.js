@@ -569,7 +569,7 @@ function rosterHtml(w) {
   const groups = r.groups.map(g => `<h4>${esc(g.title)}</h4><ul class="fighters">${g.fighters.map(fighterHtml).join("")}</ul>`).join("");
   const paras = r.log.join("\n").trim().split(/\n\s*\n/).filter(Boolean);
   const log = paras.length ? `<h4>Log</h4><div class="rlog">${paras.map(p => `<p>${esc(p)}</p>`).join("")}</div>` : "";
-  const src = isText(w.roster) ? "" : `<p class="hint src">Copied from the Miro board, 3 Dec 2026.</p>`;
+  const src = isText(w.roster) ? "" : `<p class="hint src">${esc((window.ROSTER_SOURCES || {})[w.id] || "Copied from the Miro board, 3 Dec 2026.")}</p>`;
   return `<article class="roster" id="roster-${esc(w.id)}">${head}${info}${groups}${log}${src}</article>`;
 }
 function renderRosters() {

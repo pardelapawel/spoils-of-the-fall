@@ -1,4 +1,5 @@
 // Rosters as they were on the Miro board on 3 Dec 2026.
+// Red Vigil updated from its Rosterheim export (first page only), 3 Dec 2026.
 // Profiles copied where the Miro roster had them filled in.
 // Used for any warband whose roster has not been edited on the site yet.
 // Format: see the "Edit roster" dialog on the Warbands page.
@@ -9,39 +10,77 @@ Wyrdstone: 3 shards
 
 # Heroes
 Lord Ezekiel von Drachenfels | Vampire
-Gear: Mace, shield, heavy armour, morning star
+Profile: M5 WS6 BS4 S4 T5 W3 I5 A3 Ld8 Sv4+
+Gear: Dagger, club / mace / hammer, heavy armour, shield
+Skills: Red Fury
+Special rules: Fear, Immune to Psychology, Immune to Poison, No Pain, Martial Prowess, Eternally Brave, Honour, Warrior Code, Men-at-arms
+Injuries: Arm wound (light)
+Value: 168 gc
+XP: 32
 
 Malachai the Red | Necromancer
-Gear: Mace, bow
+Profile: M4 WS3 BS3 S3 T3 W1 I3 A1 Ld7
+Gear: Dagger, club / mace / hammer, bow, lucky charm, sword
+Skills: Sorcery
+Special rules: Necromancy
+Spells: Spell of Doom
+Value: 68 gc
+XP: 11
 
 Wanda Wurst | Dreg
-Gear: Halberd, light armour
+Profile: M4 WS3 BS2 S3 T3 W2 I3 A1 Ld7 Sv6+
+Gear: Dagger, halberd, light armour, helmet
+Skills: Mighty Blow
+Special rules: Men-at-arms
+Value: 55 gc
+XP: 5
 
-Wendel the flathead Wurst | Dreg
-Gear: Mace, shield, helmet
+Wendel "Flathead" Wurst | Dreg
+Profile: M4 WS4 BS2 S3 T3 W1 I3 A1 Ld7 Sv5+
+Gear: Dagger, shield, helmet, light armour, spear
+Skills: Mighty Blow
+Special rules: Men-at-arms
+Value: 55 gc
+XP: 5
 
-Wandel the conehead Wurst | Dreg
-Gear: Mace, shield, helmet
+Wandel "Conehead" Wurst | Dreg
+Profile: M4 WS3 BS2 S3 T3 W2 I3 A1 Ld7 Sv5+
+Gear: Dagger, club / mace / hammer, shield, helmet, light armour
+Skills: Mighty Blow
+Special rules: Men-at-arms
+Value: 48 gc
+XP: 4
 
 # Henchmen
-Skull | Ghoul
+Skull Stick | Ghoul x1
+Profile: M4 WS3 BS2 S3 T4 W1 I3 A2 Ld5
+Special rules: Fear
+Value: 46 gc
+XP: 3
 
-Fancy | Ghoul
+Right Skull | Ghoul x1
+Profile: M4 WS3 BS2 S3 T4 W1 I3 A2 Ld5
+Special rules: Fear
+Value: 48 gc
+XP: 4
 
-Rusty | Ghoul
+Left Skull | Ghoul x1
+Profile: M4 WS3 BS2 S3 T4 W1 I3 A2 Ld5
+Special rules: Fear
+Value: 46 gc
+XP: 3
 
-Jaw | Ghoul
-Notes: +1 WS
-
-Fist | Ghoul
-
-Big Boy | Ghoul
-
-New guy | Ghoul
+Running Bone | Ghoul x1
+Profile: M4 WS2 BS2 S4 T4 W1 I3 A2 Ld5
+Special rules: Fear
+Value: 48 gc
+XP: 4
 
 Zombie | Zombie x1
+Notes: Not in the Rosterheim export yet, kept from Miro
 
-Barons Black Bones | Dire Wolf x2`,
+Barons Black Bones | Dire Wolf x2
+Notes: Not in the Rosterheim export yet, kept from Miro`,
 
 "spectaculum": `Rules: Witch Hunters
 # Heroes
@@ -271,4 +310,7 @@ Kadrin Blackbolt | Thunderer x3
 Profile: M3 WS4 BS3 S3 T4 W1 I2 A1 Ld9
 Gear: Crossbow, dagger
 XP: 2`
+};
+window.ROSTER_SOURCES = {
+  "red-vigil": "From the Rosterheim export (first page only), 3 Dec 2026. Zombie and Dire Wolves still from Miro."
 };
