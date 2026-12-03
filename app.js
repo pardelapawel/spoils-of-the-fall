@@ -518,6 +518,106 @@ $("addWbBtn").onclick = () => openWarband(null);
 $("newGameBtn").onclick = () => openGame();
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
 
+/* ---------- rosters ---------- */
+/* A roster is plain text (see the help in the Edit roster dialog). Until a warband edits its roster
+   on the site, the copy taken from the Miro board (data/rosters.js) is shown. */
+const ROSTERS = window.ROSTERS || {};
+const isText = r => typeof r === "string" && r.trim() && !/^https:\/\/\S+$/.test(r.trim());
+const rosterOf = w => isText(w.roster) ? w.roster : (ROSTERS[w.id] || "");
+const SECTIONS = { heroes: "Heroes", henchmen: "Henchmen", "hired swords": "Hired swords", log: "Log" };
+const STATS = ["M", "WS", "BS", "S", "T", "W", "I", "A", "Ld"];
+function parseRoster(text) {
+  const r = { info: [], groups: [], log: [] };
+  let group = null, f = null;
+  for (const raw of String(text || "").split(/\r?\n/)) {
+    const line = raw.trim();
+    const sec = line.match(/^#+\s*(.+)$/);
+    if (sec) { const k = sec[1].trim(); group = { title: SECTIONS[k.toLowerCase()] || k, log: k.toLowerCase() === "log", fighters: [] }; f = null; if (!group.log) r.groups.push(group); continue; }
+    if (group && group.log) { r.log.push(line); continue; }
+    if (!line) { f = null; continue; }
+    const kv = line.match(/^([A-Za-z][A-Za-z ]{0,20}):\s*(.*)$/);
+    if (!group) { if (kv) r.info.push([kv[1], kv[2]]); else r.info.push(["", line]); continue; }
+    if (kv && f) { f.lines.push([kv[1], kv[2]]); continue; }
+    const [name, type = ""] = line.split("|").map(x => x.trim());
+    const cnt = type.match(/\s+x\s*(\d+)$/i);
+    f = { name, type: cnt ? type.slice(0, cnt.index) : type, count: cnt ? cnt[1] : "", lines: [] };
+    group.fighters.push(f);
+  }
+  r.groups = r.groups.filter(g => g.fighters.length);
+  return r;
+}
+function profileHtml(v) {
+  const vals = {}; String(v).replace(/([A-Za-z]{1,2})\s*(\d+\+?)/g, (_, k, n) => { vals[k.toUpperCase() === "LD" ? "Ld" : k.toUpperCase()] = n; });
+  if (!STATS.some(k => vals[k])) return `<dd>${esc(v)}</dd>`;
+  return `<dd class="prof"><table><tr>${STATS.map(k => `<th>${k}</th>`).join("")}</tr><tr>${STATS.map(k => `<td>${esc(vals[k] || "–")}</td>`).join("")}</tr></table></dd>`;
+}
+function fighterHtml(f) {
+  const rows = f.lines.map(([k, v]) => /^profile$/i.test(k) ? `<dt>Profile</dt>${profileHtml(v)}` : `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+  return `<li class="fighter"><div class="fname"><b>${esc(f.name)}</b>${f.type ? `<span>${esc(f.type)}${f.count ? ` ×${esc(f.count)}` : ""}</span>` : ""}</div>${rows ? `<dl>${rows}</dl>` : ""}</li>`;
+}
+function rosterHtml(w) {
+  const text = rosterOf(w), r = parseRoster(text);
+  const head = `<header class="rhead" style="--wb:${color(w.color)}">
+      <div>${tokChip(w, true)}</div>
+      <div class="rtitle"><h3>${esc(w.name)}</h3><p>${esc([w.faction, w.player].filter(Boolean).join(" · "))}${w.rating ? ` · rating ${esc(w.rating)}` : ""}</p></div>
+      ${canEdit() ? `<button class="btn small" type="button" data-roster="${esc(w.id)}">Edit roster</button>` : ""}</header>`;
+  if (!text.trim()) return `<article class="roster" id="roster-${esc(w.id)}">${head}<p class="hint">No roster yet.${canEdit() ? "" : " Unlock editing to add one."}</p></article>`;
+  const info = r.info.length ? `<dl class="rinfo">${r.info.map(([k, v]) => k ? `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>` : `<dd class="wide">${esc(v)}</dd>`).join("")}</dl>` : "";
+  const groups = r.groups.map(g => `<h4>${esc(g.title)}</h4><ul class="fighters">${g.fighters.map(fighterHtml).join("")}</ul>`).join("");
+  const paras = r.log.join("\n").trim().split(/\n\s*\n/).filter(Boolean);
+  const log = paras.length ? `<h4>Log</h4><div class="rlog">${paras.map(p => `<p>${esc(p)}</p>`).join("")}</div>` : "";
+  const src = isText(w.roster) ? "" : `<p class="hint src">Copied from the Miro board, 3 Dec 2026.</p>`;
+  return `<article class="roster" id="roster-${esc(w.id)}">${head}${info}${groups}${log}${src}</article>`;
+}
+function renderRosters() {
+  const pick = $("rosterPick").value;
+  const list = C.warbands.filter(w => !pick || w.id === pick);
+  $("rosters").innerHTML = list.map(rosterHtml).join("") || `<p class="hint">No warbands yet.</p>`;
+  $("rosters").querySelectorAll("[data-roster]").forEach(b => b.onclick = () => openRoster(b.dataset.roster));
+}
+let editingRoster = null;
+function openRoster(id) {
+  if (!canEdit()) { openUnlock(() => openRoster(id)); return; }
+  const w = WB[id]; if (!w) return; editingRoster = w;
+  $("rosterDlgTitle").textContent = `Roster: ${w.name}`;
+  $("r_text").value = rosterOf(w); $("r_err").textContent = "";
+  $("rosterDlg").showModal(); $("r_text").focus();
+}
+$("rosterForm").addEventListener("submit", async e => {
+  e.preventDefault(); const err = $("r_err"); err.textContent = "";
+  const w = editingRoster, text = $("r_text").value.replace(/\s+$/, "");
+  if (text.length > 20000) { err.textContent = `That is ${text.length} characters; the limit is 20000.`; return; }
+  const data = { ...w, roster: text };
+  try {
+    const res = await busy($("r_submit"), "Saving…", () => apiSave("saveWarband", data));
+    const back = (res.warbands || []).find(x => x.id === w.id);
+    if (text && back && back.roster !== text) { setData(res); err.textContent = "The sheet's script is an older version and did not keep the roster. Paste backend/Code.gs into Apps Script again and deploy a new version (see backend/SETUP.md)."; return; }
+    setData(res); $("rosterDlg").close(); toast("Roster saved.");
+  } catch (x) { err.textContent = x.message; }
+});
+$("rosterPick").onchange = renderRosters;
+
+/* ---------- pages (tabs) ---------- */
+const PAGES = ["campaign", "warbands", "house-rules", "weather"];
+function showPage() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const page = PAGES.includes(h) ? h : "campaign";
+  PAGES.forEach(p => { $("page-" + p).hidden = p !== page; });
+  document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.page === page) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (PAGES.includes(h) || !h) window.scrollTo(0, 0);
+  else { const el = document.getElementById(h); if (el) el.scrollIntoView(); }
+}
+window.addEventListener("hashchange", showPage);
+$("rollWeather").onclick = () => {
+  const a = 1 + Math.floor(Math.random() * 6), b = 1 + Math.floor(Math.random() * 6), n = a + b;
+  const rows = [...document.querySelectorAll("#weatherList .wx")];
+  const hit = rows.find(r => { const [lo, hi = lo] = r.dataset.roll.split("-").map(Number); return n >= lo && n <= hi; });
+  rows.forEach(r => r.classList.toggle("hit", r === hit));
+  const out = $("weatherRoll"); out.hidden = false;
+  out.innerHTML = `Rolled <b>${a} + ${b} = ${n}</b>: ${esc(hit.querySelector("h3").textContent)}.`;
+  hit.scrollIntoView({ block: "nearest", behavior: "smooth" });
+};
+
 /* ---------- render everything ---------- */
 function renderLegend() {
   $("legend").innerHTML = `<span class="lead">District colour = who controls it:</span>` +
@@ -539,9 +639,9 @@ function fillSelect(sel, first) {
   sel.value = WB[cur] ? cur : "";
 }
 function renderAll() {
-  fillSelect($("reachSel"), "everyone"); fillSelect($("filterWb"), "all warbands");
+  fillSelect($("reachSel"), "everyone"); fillSelect($("filterWb"), "all warbands"); fillSelect($("rosterPick"), "all warbands");
   reachFor = $("reachSel").value;
-  renderHeader(); renderLegend(); drawMap(); renderDossier(); renderStandings(); renderMatrix(); renderGames();
+  renderHeader(); renderLegend(); drawMap(); renderDossier(); renderStandings(); renderMatrix(); renderGames(); renderRosters();
 }
 $("reachSel").onchange = () => { reachFor = $("reachSel").value; drawMap(); };
 $("filterWb").onchange = renderGames;
@@ -552,6 +652,7 @@ document.querySelectorAll("#standings th[data-sort]").forEach(th => {
 });
 
 /* ---------- boot ---------- */
+showPage();
 setPassword(password);
 if (!API) {
   setData(window.CAMPAIGN || {});

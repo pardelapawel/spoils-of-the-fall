@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700&family=Space+Mono&display=swap">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -29,8 +29,8 @@
 
 <header class="top"><div class="wrap">
   <div class="brand"><img class="logo" src="img/logo.png" alt="" width="48" height="48"><h1 id="campaignName">Spoils of the Fall</h1><span class="sub" id="campaignLine">A Mordheim campaign</span></div>
-  <nav class="tabs" aria-label="Sections">
-    <a href="#map">Map</a><a href="#standings">Standings</a><a href="#matchups">Who faced whom</a><a href="#chronicle">Chronicle</a><a href="#rules">Rules</a>
+  <nav class="tabs" aria-label="Pages">
+    <a href="#campaign" data-page="campaign">Campaign</a><a href="#warbands" data-page="warbands">Warbands</a><a href="#house-rules" data-page="house-rules">House rules</a><a href="#weather" data-page="weather">Weather</a>
   </nav>
   <div class="row">
     <button class="btn" id="settingsBtn" type="button" hidden>Campaign settings</button>
@@ -41,6 +41,8 @@
 
 <main class="wrap">
   <div class="banner" id="banner" role="status" hidden></div>
+  <div class="page" id="page-campaign">
+  <nav class="subnav" aria-label="On this page"><a href="#map">Map</a><a href="#standings">Standings</a><a href="#matchups">Who faced whom</a><a href="#chronicle">Chronicle</a><a href="#rules">Rules</a></nav>
   <div class="hero" id="map">
     <div class="mapcol">
       <div class="maptools">
@@ -104,6 +106,116 @@
       </ol></div>
     </div>
   </section>
+  </div>
+
+  <div class="page" id="page-warbands" hidden>
+    <section class="block first">
+      <div class="sechead"><h2>Warbands</h2><p>Every warband's roster: heroes, henchmen and what they carry. Rosters change after each game, so unlock editing and use <b>Edit roster</b> to keep yours current.</p>
+        <label class="f inline" for="rosterPick">Show <select id="rosterPick"><option value="">all warbands</option></select></label></div>
+      <div class="rosters" id="rosters"></div>
+    </section>
+  </div>
+
+  <div class="page" id="page-house-rules" hidden>
+    <section class="block first">
+      <div class="sechead"><h2>House rules</h2><p>Everything that differs from the normal Mordheim rules in this campaign. If anything else disagrees with this page, this page wins. Rules froze at Round 1; changes only for real emergencies.</p></div>
+      <div class="prose">
+        <h3>Building your warband</h3>
+        <ul>
+          <li><b>Starting gold and warband size:</b> as in the Living Rulebook.</li>
+          <li><b>Allowed warbands:</b> grade 1a and 1b from the Broheim warband list. Grade 1c and 2a with the organiser's approval.</li>
+        </ul>
+
+        <h3>The rules</h3>
+        <ol class="hr">
+          <li><b>Ranged cap.</b> At most half the warband (round down) may carry a ranged weapon. All ranged weapons count, thrown weapons and pistols included.</li>
+          <li><b>Armour at half cost</b> (round up), except shields and bucklers, which are full price.</li>
+          <li><b>Lucky items.</b> Lucky Rabbit's Foot, Lucky Charm, Familiars and Holy or Unholy Relics: at most one of each per warband.</li>
+          <li><b>Voluntary rout.</b> You may only rout voluntarily at the start of your turn if you already had to take a Rout test, or if 25% or more of your warband is out of action. Routing concedes the battle: the opponent counts as the winner for everything after the game. Scenario-specific end and withdrawal conditions still apply.</li>
+          <li><b>Underdog catch-up.</b> The normal underdog experience still applies. The underdog also gets catch-up gold (table below) and +1 exploration die. Who is the underdog is set by the ratings going into the battle; the bonus is paid after the game and kept for the next one.</li>
+          <li><b>Armour save modifiers start at S5.</b> S4 and below: no modifier. S5 −1, S6 −2, S7 −3, S8 −4, S9 −5, S10 −6. Weapons with a printed save modifier (pistols, handguns, warplock pistols) are one point lower than printed.</li>
+          <li><b>Shield as off-hand weapon.</b> A shield can be used as an off-hand weapon, giving +1 to the opponent's armour save (like a dagger).</li>
+          <li><b>Off-hand attacks</b> are at −1 to hit. Example: a fighter with 1 Attack, a sword and a mace uses the mace as the main weapon and rolls normally, and the sword as the off-hand weapon at −1. With 2 Attacks they choose any main-hand combination and make the extra off-hand attack at −1.</li>
+          <li><b>Spellcasters</b> may re-roll their spell choice.</li>
+          <li><b>No measuring before declaring</b>, as in the normal rules.</li>
+          <li><b>Advanced blackpowder rules</b> from the rulebook are in use (misfires: see the quick reference, page 2).</li>
+          <li><b>Diving charge.</b> A diving fighter gets +1 to hit and +1 Strength for every Initiative test passed while jumping down, instead of a single +1/+1.</li>
+          <li><b>Trading post.</b> Items of any grade 1a or 1b warband may be bought, the same as the warbands allowed in the campaign.</li>
+          <li><b>Warband leader.</b> A warband can always hire a new leader.</li>
+          <li><b>Extra wyrdstone.</b> The district's wyrdstone from the map goes to the winner, as the map says. Also place D3 wyrdstone counters at the start of every game. A fighter who picks one up gains +1 experience.</li>
+          <li><b>Campaign rules</b> for exploring districts and their advantages: see the Campaign page.</li>
+          <li><b>Dead is dead.</b> No re-roll on a Dead result.</li>
+        </ol>
+
+        <h3>Underdog catch-up gold</h3>
+        <div class="tablewrap"><table class="plain">
+          <thead><tr><th>Rating gap</th><th class="num">Catch-up gold</th></tr></thead>
+          <tbody><tr><td>0–50</td><td class="num">none</td></tr><tr><td>51–75</td><td class="num">+15 gc</td></tr><tr><td>76–100</td><td class="num">+25 gc</td></tr><tr><td>101–150</td><td class="num">+40 gc</td></tr><tr><td>151–300</td><td class="num">+60 gc</td></tr><tr><td>301+</td><td class="num">+80 gc</td></tr></tbody>
+        </table></div>
+        <p class="hint">The organiser records every warband's starting and current rating each round. Gold values are low on purpose and may go up mid-campaign if the trailing warbands fall too far behind.</p>
+
+        <h3>Corrections to the reference sheets</h3>
+        <ul>
+          <li><b>Missile save modifiers</b>, with our table starting at S5: duelling pistol −1, handgun −1, Hochland long rifle −1, pistol −1, warplock pistol −2. Crossbow and crossbow pistol (S4): none. Elf bow stays −1.</li>
+          <li><b>Bow and short bow</b> are wrong on the weapons sheet. Bow: 24", S3. Short bow: 16", S3.</li>
+        </ul>
+
+        <h3>Optional rules</h3>
+        <p>Only when both players agree before the game:</p>
+        <ul>
+          <li>The <a href="#weather">weather table</a>.</li>
+          <li>Random encounters.</li>
+          <li>Choose your scenario instead of rolling. Especially recommended: Tainted Corpse, Man Hunt, Traces to Empire and Last Orders.</li>
+        </ul>
+
+        <h3>Winning: territory at the Fall</h3>
+        <ul>
+          <li>Each district is worth 1, or 3 for a Hard Fought district.</li>
+          <li>At the end, each warband scores the districts it controls, but only districts held through the final round count. No last-minute land grabs.</li>
+          <li>The central Hard Fought district, the heart of the ruins, is worth the most and breaks ties. The final round is the fight for it.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="page" id="page-weather" hidden>
+    <section class="block first">
+      <div class="sechead"><h2>Weather</h2><p>Optional: use it only if both players agree. Roll 2D6 before the game.</p>
+        <button class="btn small" type="button" id="rollWeather">Roll 2D6</button></div>
+      <p class="weather-roll" id="weatherRoll" aria-live="polite" hidden></p>
+      <div class="weather" id="weatherList">
+        <article class="wx" data-roll="2"><div class="wxroll">2</div><div><h3>Heavy fog</h3>
+          <p>Roll 1D6 at the start of each game round.</p>
+          <p><b>1–5:</b> all ranged attacks have half range (round up) because nobody can see. Work out short range from the new range.</p>
+          <p><b>6:</b> everyone is lost in the fog. Roll a scatter die for each hero and henchman. They move their full move (walking) that way instead of moving normally, and stop when they walk into something. If they run into another fighter they may attack them (counts as a charge). If it is a friend, roll 1D6: on a 6 they attack, thinking it is the enemy; you do not have to strike back. No shooting that round. Once a 6 has been rolled, treat every later roll as 1–5, so this happens at most once per game.</p>
+          <p class="lore">"I can't see a thing! How am I meant to aim with all this mist hanging around?" "Did you see Bob? Where is Fred? What is coming out of that pea soup? Hold up, stranger, or I'll stab you!"</p></div></article>
+        <article class="wx" data-roll="3"><div class="wxroll">3</div><div><h3>Freezing air</h3>
+          <p>Charging and running give only half the extra movement. You can still choose to run or charge the full distance, but then you take an automatic S2 hit on arrival, no armour save allowed; roll for injury normally.</p>
+          <p class="lore">A freezing chill hangs in the air. Breathing hurts if you go too fast, so better not run too far, or you will be coughing for a minute instead of fighting.</p></div></article>
+        <article class="wx" data-roll="4"><div class="wxroll">4</div><div><h3>Gusty wind</h3>
+          <p>Each time a fighter shoots a missile weapon that is not blackpowder, roll 1D6. <b>1–3:</b> −6" range for that shot. <b>4–6:</b> +6" range for that shot. Roll once per missile.</p>
+          <p class="lore">Clouds chase each other and the wind keeps changing. Sometimes there is no wind at all, then a sudden gust blows across the city and throws arrows and bolts off course.</p></div></article>
+        <article class="wx" data-roll="5"><div class="wxroll">5</div><div><h3>Wind</h3>
+          <p>Not all cats land on their feet. Every attempt to leap over a gap or make a jumping attack is at −1 Initiative. The same goes for climbing. Ordinary jumping down has no modifier.</p>
+          <p class="lore">A strong, steady wind blows over the city. At least it is predictable, unless you try to jump a gap where the wind squeezes into a fist of air that hits you in the face mid-jump.</p></div></article>
+        <article class="wx" data-roll="6-8"><div class="wxroll">6–8</div><div><h3>Nice and dry</h3>
+          <p>No effect.</p>
+          <p class="lore">A little sunny! At least for today we have some peace from the nasty weather.</p></div></article>
+        <article class="wx" data-roll="9"><div class="wxroll">9</div><div><h3>Raining</h3>
+          <p>−1" to every distance moved (not the Movement characteristic) because the ground is slippery.</p>
+          <p class="lore">Ever tried running through muck and dirt mixed with water that hasn't washed away yet? Don't blame me if you fall and hit your head.</p></div></article>
+        <article class="wx" data-roll="10"><div class="wxroll">10</div><div><h3>Heavy rain</h3>
+          <p>Unless the shooter stands wholly under a roof, all missile and powder weapons are at −1 to hit. To fire a blackpowder weapon, first roll 3+ on 1D6; otherwise the powder is too wet, the shot is not fired, and you do not roll on the misfire table.</p>
+          <p class="lore">Little streams wash the dirt from the roads. It's raining cats and dogs, it's hard to see far, and with your clothes soaked and your hands wet, firing anything is slippery work.</p></div></article>
+        <article class="wx" data-roll="11"><div class="wxroll">11</div><div><h3>Hot and humid</h3>
+          <p>Fighters who charged this turn are at −1 WS for their first round of combat.</p>
+          <p class="lore">Summer is here, 40 degrees. Everything is exhausting, especially fighting up close.</p></div></article>
+        <article class="wx" data-roll="12"><div class="wxroll">12</div><div><h3>Wyrdstone incoming!</h3>
+          <p>Roll 1D6 at the start of each game round. <b>1–4:</b> nothing happens. <b>5+:</b> a shard lands (this can only happen once; stop rolling after it does). Place a new wyrdstone counter D6" in a random direction (scatter die) from the middle of the table. If models cannot reach that spot, put it at the nearest point they can. If it lands on a model, that model takes an automatic S4 hit (injury and armour as normal) but picks up the shard.</p>
+          <p class="lore">Maybe a trader's stash exploded in the next district, or a carrier pigeon carrying a shard was shot down, or a late splinter fell from orbit. Nobody knows. A green flicker crosses the sky and a thump is heard across the battlefield.</p></div></article>
+      </div>
+    </section>
+  </div>
 </main>
 
 <footer><div class="wrap">District data and map layout after <a href="https://mordheim-map.com/" target="_blank" rel="noopener">mordheim-map.com</a>. Mordheim is © Games Workshop; this is an unofficial fan page.</div></footer>
@@ -178,13 +290,29 @@
     <div class="df"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit" id="s_submit">Save settings</button></div>
   </form>
 </dialog>
+<dialog id="rosterDlg">
+  <form id="rosterForm" novalidate>
+    <div class="dh"><h2 id="rosterDlgTitle">Edit roster</h2><button class="btn small" type="button" data-close>Close</button></div>
+    <div class="db">
+      <label class="f full" for="r_text">Roster<textarea id="r_text" rows="18" spellcheck="false"></textarea></label>
+      <details class="full help"><summary>How to write it</summary>
+        <p>Lines starting with <code># </code> start a section: <code># Heroes</code>, <code># Henchmen</code>, <code># Hired swords</code> or <code># Log</code>.
+        A fighter starts with <code>Name | Type</code> (add <code>x3</code> for a group), followed by lines like <code>Gear:</code>, <code>Skills:</code>, <code>Injuries:</code>, <code>Notes:</code>, <code>XP:</code> or <code>Profile: M4 WS3 BS3 S3 T3 W1 I3 A1 Ld7</code>. Leave an empty line between fighters.
+        Lines before the first section, such as <code>Rules:</code>, <code>Stored:</code>, <code>Treasury:</code> or <code>Wyrdstone:</code>, describe the whole warband. Anything under <code># Log</code> is shown as plain text.</p></details>
+      <div class="err full" id="r_err" role="alert"></div>
+    </div>
+    <div class="df"><button class="btn" type="button" data-close>Cancel</button><button class="btn primary" type="submit" id="r_submit">Save roster</button></div>
+  </form>
+</dialog>
+
 <datalist id="factions"><option>Mercenaries (Reikland)</option><option>Mercenaries (Middenheim)</option><option>Mercenaries (Marienburg)</option><option>Witch Hunters</option><option>Sisters of Sigmar</option><option>Undead</option><option>Cult of the Possessed</option><option>Skaven</option><option>Orcs &amp; Goblins</option><option>Dwarf Treasure Hunters</option><option>Beastmen Raiders</option></datalist>
 <datalist id="scenarios"><option>Defend the Find</option><option>Skirmish</option><option>Wyrdstone Hunt</option><option>Breakthrough</option><option>Street Fight</option><option>Chance Encounter</option><option>Hidden Treasure</option><option>Occupy</option><option>Surprise Attack</option><option>Spawn Hunting</option><option>Traces to Empire</option></datalist>
 
-<script src="data/config.js?v=7"></script>
-<script src="data/districts.js?v=7"></script>
-<script src="data/campaign.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="data/config.js?v=8"></script>
+<script src="data/districts.js?v=8"></script>
+<script src="data/campaign.js?v=8"></script>
+<script src="data/rosters.js?v=8"></script>
+<script src="app.js?v=8"></script>
 <!-- Visit counts on wiedzmin.goatcounter.com, listed as /spoils-of-the-fall so they don't mix with dlugobrody.eu's own front page. -->
 <script>window.goatcounter = { path: function (p) { var path = location.pathname; return "/spoils-of-the-fall" + (path === "/" ? "" : path); } };</script>
 <script data-goatcounter="https://wiedzmin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

@@ -201,3 +201,63 @@ td.act{width:1%}
 .brand{align-items:center}
 .brand .logo{width:48px;height:48px;flex:none;mix-blend-mode:lighten;margin:-6px -4px -6px -8px}
 @media (max-width:520px){.brand .logo{width:40px;height:40px}}
+
+/* pages (tabs) */
+nav.tabs a[aria-current="page"]{color:var(--bone);background:var(--slate);box-shadow:inset 0 -2px 0 var(--brass)}
+.subnav{display:flex;gap:4px 14px;flex-wrap:wrap;padding-top:14px;font-size:.88rem}
+.subnav a{color:var(--dust);text-decoration:none}
+.subnav a:hover{color:var(--bone)}
+section.block.first{border-top:0}
+
+/* warbands */
+.rosters{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:18px;align-items:start}
+.roster{background:var(--ash);border:1px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.rhead{display:flex;gap:12px;align-items:center;border-left:4px solid var(--wb);padding-left:10px}
+.rhead .tokchip{width:40px;height:40px}
+.rtitle{margin-right:auto;min-width:0}
+.rtitle h3{font-family:var(--f-display);font-weight:400;font-size:1.4rem;margin:0;text-wrap:balance}
+.rtitle p{margin:0;color:var(--dust);font-size:.9rem}
+.roster h4{font-family:var(--f-mono);font-weight:400;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brass);margin:6px 0 0}
+.rinfo,.fighter dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 10px;margin:0;font-size:.9rem}
+.rinfo dt,.fighter dt{color:var(--dust)}
+.rinfo dd,.fighter dd{margin:0}
+.rinfo dd.wide{grid-column:1/-1}
+.fighters{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.fighter{border:1px solid var(--line);border-radius:4px;padding:8px 10px;display:grid;gap:5px}
+.fname{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline}
+.fname span{color:var(--dust);font-size:.88rem}
+.fighter dd.prof{overflow-x:auto}
+.prof table{border-collapse:collapse;font-family:var(--f-mono);font-size:.78rem}
+.prof th,.prof td{padding:1px 6px;text-align:center;border:1px solid var(--line)}
+.prof th{color:var(--dust);font-weight:400}
+.rlog p{margin:0 0 8px;font-size:.92rem;color:#d4ccb9}
+.roster .src{margin:0;font-size:.8rem}
+#r_text{font-family:var(--f-mono);font-size:.82rem;min-height:340px}
+details.help{color:var(--dust);font-size:.88rem}
+details.help summary{cursor:pointer;color:var(--bone)}
+details.help p{line-height:1.6}
+
+/* house rules */
+.prose{max-width:76ch}
+.prose h3{font-family:var(--f-display);font-weight:400;font-size:1.35rem;margin:26px 0 8px;color:var(--brass)}
+.prose h3:first-child{margin-top:0}
+.prose li{margin-bottom:6px}
+.prose a{color:var(--brass)}
+ol.hr{padding-left:1.6em}
+ol.hr li::marker{color:var(--dust);font-family:var(--f-mono);font-size:.85em}
+table.plain{border-collapse:collapse;min-width:260px}
+table.plain th,table.plain td{padding:5px 12px;border-bottom:1px solid var(--line);text-align:left}
+table.plain th{color:var(--dust);font-weight:400}
+table.plain .num{text-align:right}
+
+/* weather */
+.weather{display:grid;gap:12px;max-width:900px}
+.wx{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;background:var(--ash);border:1px solid var(--line);border-radius:6px;padding:14px 16px;scroll-margin-top:110px}
+.wx.hit{border-color:var(--brass);box-shadow:0 0 0 1px var(--brass)}
+.wxroll{font-family:var(--f-display);font-size:1.7rem;color:var(--brass);text-align:center;line-height:1.1}
+.wx h3{font-family:var(--f-display);font-weight:400;font-size:1.3rem;margin:0 0 6px}
+.wx p{margin:0 0 6px}
+.wx .lore{font-family:var(--f-italic);font-style:italic;color:var(--dust)}
+.weather-roll{font-size:1.05rem;margin:0 0 14px}
+@media (max-width:520px){.wx{grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px}.wxroll{font-size:1.3rem}}
+@media (max-width:640px){header.top{position:static}}

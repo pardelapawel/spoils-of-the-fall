@@ -12,7 +12,7 @@ const COLS = {
   Games: ["id", "date", "warbands", "winner", "scenario", "district", "result", "story", "photos", "discord", "updated"],
   Settings: ["key", "value"]
 };
-const LIMITS = { short: 200, long: 8000 };
+const LIMITS = { short: 200, long: 8000, roster: 20000 };
 
 function doGet() {
   return json_(readAll_());
@@ -123,7 +123,7 @@ function cleanWarband_(d) {
     name: name, faction: str_(d.faction, LIMITS.short).trim(), player: str_(d.player, LIMITS.short).trim(),
     color: /^#[0-9a-fA-F]{6}$/.test(d.color || "") ? d.color : "#888888",
     rating: d.rating === "" || d.rating == null || isNaN(r) ? "" : Math.round(r),
-    roster: url_(d.roster),
+    roster: str_(d.roster, LIMITS.roster), // a link, or the roster as plain text
     token_foothold: path_(d.token_foothold), token_explored: path_(d.token_explored), token_image: path_(d.token_image)
   };
 }
