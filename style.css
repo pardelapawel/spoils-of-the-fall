@@ -223,7 +223,7 @@ section.block.first{border-top:0}
 .rinfo dd,.fighter dd{margin:0}
 .rinfo dd.wide{grid-column:1/-1}
 .fighters{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.fighter{border:1px solid var(--line);border-radius:4px;padding:8px 10px;display:grid;gap:5px}
+.fighter{border:1px solid var(--line);border-radius:4px;padding:8px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0}
 .fname{display:flex;gap:4px 10px;flex-wrap:wrap;align-items:baseline}
 .fname span{color:var(--dust);font-size:.88rem}
 .fighter dd.prof{overflow-x:auto}
@@ -262,3 +262,11 @@ table.plain .num{text-align:right}
 @media (max-width:520px){.wx{grid-template-columns:44px minmax(0,1fr);gap:10px;padding:12px}.wxroll{font-size:1.3rem}}
 @media (max-width:640px){header.top{position:static}}
 .prof table{width:auto;min-width:0}.prof th{text-transform:none;letter-spacing:0;font-size:.74rem}.prof th,.prof td{min-width:2.4em}
+
+/* phones: bigger map (swipe sideways), table fits, small labels readable */
+@media (max-width:600px){
+  .mapbox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .mapbox svg{width:600px;max-width:none}
+  .prof th,.prof td{padding:1px 3px}
+  .eyebrow,.mini .d,th,.game .line1,.roster h4{font-size:.8rem}
+}
