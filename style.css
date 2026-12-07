@@ -267,6 +267,8 @@ table.plain .num{text-align:right}
 @media (max-width:600px){
   .mapbox{overflow-x:auto;-webkit-overflow-scrolling:touch}
   .mapbox svg{width:600px;max-width:none}
-  .prof th,.prof td{padding:1px 3px}
+  .prof table{font-size:.72rem}
+  .prof th,.prof td{padding:1px 2px;min-width:1.6em}
+  .fighter dl{gap:3px 6px}
   .eyebrow,.mini .d,th,.game .line1,.roster h4{font-size:.8rem}
 }
