@@ -31,13 +31,10 @@
 </div>
 <script>
 (function () {
-  var KEY = "spoils.seeAnyway", gate = document.getElementById("gate");
-  var url = (window.CONFIG || {}).miroUrl;
-  document.getElementById("gateMiro").href = url || "#";
-  try { if (localStorage.getItem(KEY) === "1") { gate.hidden = true; return; } } catch (e) {}
+  var gate = document.getElementById("gate");
+  document.getElementById("gateMiro").href = (window.CONFIG || {}).miroUrl || "#";
   document.documentElement.classList.add("gated");
   document.getElementById("gateSkip").onclick = function () {
-    try { localStorage.setItem(KEY, "1"); } catch (e) {}
     gate.hidden = true; document.documentElement.classList.remove("gated");
   };
 })();
