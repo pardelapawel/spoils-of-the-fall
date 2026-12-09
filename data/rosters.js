@@ -1,21 +1,22 @@
 // Rosters as they were on the Miro board on 3 Dec 2026.
-// Red Vigil from its Rosterheim export, 3 Dec 2026.
+// Red Vigil from its Rosterheim export, 9 Dec 2026.
 // Profiles copied where the Miro roster had them filled in.
 // Used for any warband whose roster has not been edited on the site yet.
 // Format: see the "Edit roster" dialog on the Warbands page.
 window.ROSTERS = {
 "red-vigil": `Rules: Undead (Blood Dragon). Death is no excuse for surrender.
-Treasury: 39 gc
+Treasury: 30 gc
 Stored: 3 crossbows, 1 morning star
 Wyrdstone: 3 shards
 
 # Heroes
 Lord Ezekiel von Drachenfels | Vampire
-Profile: M5 WS6 BS4 S4 T5 W3 I5 A3 Ld8 Sv4+
-Gear: Dagger, club / mace / hammer, heavy armour, shield
+Profile: M6 WS6 BS4 S4 T5 W3 I5 A3 Ld8 Sv3+
+Gear: Dagger, club / mace / hammer, shield, gromril heavy armour, lantern
 Skills: Red Fury
 Special rules: Fear, Immune to Psychology, Immune to Poison, No Pain, Martial Prowess, Eternally Brave, Honour, Warrior Code, Men-at-arms
 Injuries: Arm wound (light)
+Notes: Executioner's Square: roll one extra dice in the Exploration procedure
 XP: 32
 
 Malachai the Red | Necromancer
@@ -24,7 +25,8 @@ Gear: Dagger, club / mace / hammer, bow, lucky charm, sword
 Skills: Sorcery
 Special rules: Necromancy
 Spells: Spell of Doom
-XP: 11
+Notes: Master map: may re-roll one dice on the Exploration chart if he was not taken out of action
+XP: 13
 
 Wanda Wurst | Dreg
 Profile: M4 WS3 BS2 S3 T3 W2 I3 A1 Ld7 Sv6+
@@ -35,65 +37,59 @@ Notes: Fell into a well; misses a game
 XP: 5
 
 Wendel "Flathead" Wurst | Dreg
-Profile: M4 WS4 BS2 S3 T3 W1 I3 A1 Ld7 Sv5+
+Profile: M4 WS5 BS2 S3 T3 W1 I3 A1 Ld7 Sv5+
 Gear: Dagger, shield, helmet, light armour, spear
 Skills: Mighty Blow
 Special rules: Men-at-arms
-XP: 5
+XP: 6
 
 Wandel "Conehead" Wurst | Dreg
 Profile: M4 WS3 BS2 S3 T3 W2 I3 A1 Ld7 Sv5+
 Gear: Dagger, club / mace / hammer, shield, helmet, light armour
 Skills: Mighty Blow
 Special rules: Men-at-arms
-XP: 4
+Notes: Bitter Enmity: hates Spectaculum Incendium (witch hunters)
+XP: 5
 
 # Henchmen
 Skull Stick | Ghoul x1
 Profile: M4 WS3 BS2 S3 T4 W1 I3 A2 Ld5
 Special rules: Fear
-XP: 3
+XP: 4
 
 Right Skull | Ghoul x1
-Profile: M4 WS3 BS2 S3 T4 W1 I3 A2 Ld5
+Profile: M4 WS3 BS2 S4 T4 W1 I3 A2 Ld5
 Special rules: Fear
-XP: 4
+XP: 5
 
 Left Skull | Ghoul x1
 Profile: M4 WS3 BS2 S3 T4 W1 I3 A2 Ld5
 Special rules: Fear
-XP: 3
+XP: 4
 
 Running Bone | Ghoul x1
-Profile: M4 WS2 BS2 S4 T4 W1 I3 A2 Ld5
+Profile: M4 WS3 BS2 S4 T4 W1 I3 A2 Ld5
 Special rules: Fear
-XP: 4
+XP: 5
 
 Power Point | Ghoul x1
-Profile: M4 WS2 BS2 S3 T4 W1 I3 A2 Ld6
+Profile: M4 WS2 BS2 S3 T4 W1 I3 A3 Ld6
 Special rules: Fear
-XP: 4
+XP: 5
 
 Jaw | Ghoul x1
 Profile: M4 WS2 BS2 S3 T4 W1 I3 A3 Ld5
 Special rules: Fear
-XP: 2
+XP: 3
 
 Fist | Ghoul x1
-Profile: M4 WS2 BS2 S3 T4 W1 I3 A2 Ld5
+Profile: M4 WS2 BS2 S3 T4 W1 I3 A3 Ld5
 Special rules: Fear
-XP: 1
+XP: 2
 
-Dire Wolves | Dire Wolf x2
+Dire Wolves | Dire Wolf x3
 Profile: M9 WS3 BS0 S4 T3 W1 I2 A1 Ld4
-Special rules: Charge, May not run, Fear, Immune to Psychology, Immune to Poison, Do not gain experience, No Pain
-
-# Hired swords
-Dark Elf Assassin | Hired Sword
-Profile: M5 WS5 BS5 S4 T4 W1 I7 A1 Ld8 Sv6+
-Gear: Sword, dagger, repeater crossbow, dark venom, light armour, elven cloak
-Special rules: Perfect Killer, Kindred Hatred
-XP: 0`,
+Special rules: Charge, May not run, Fear, Immune to Psychology, Immune to Poison, Do not gain experience, No Pain`,
 
 "spectaculum": `Rules: Witch Hunters
 # Heroes
@@ -332,5 +328,5 @@ XP: 2`
 };
 window.ROSTER_SOURCES = {
   "shadow-claws": "Copied from the Miro board, 3 Dec 2026. Profiles guessed from the mordheimer.net starting profiles.",
-  "red-vigil": "From the Rosterheim export, 3 Dec 2026. Rating 173, 15 members."
+  "red-vigil": "From the Rosterheim export, 9 Dec 2026. Rating 164, 15 members."
 };
