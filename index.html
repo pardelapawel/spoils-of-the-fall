@@ -16,9 +16,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700&family=Space+Mono&display=swap">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
+<script src="data/config.js?v=10"></script>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-card">
+    <img class="logo" src="img/logo.png" alt="" width="72" height="72">
+    <h2 id="gateTitle">Spoils of the Fall</h2>
+    <p>This campaign is tracked on the Miro board. Go there for the current map, warbands and results.</p>
+    <a class="btn primary big" id="gateMiro" href="#" rel="noopener">Go to the Miro board</a>
+    <button class="gate-skip" id="gateSkip" type="button">See anyway</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = "spoils.seeAnyway", gate = document.getElementById("gate");
+  var url = (window.CONFIG || {}).miroUrl;
+  document.getElementById("gateMiro").href = url || "#";
+  try { if (localStorage.getItem(KEY) === "1") { gate.hidden = true; return; } } catch (e) {}
+  document.documentElement.classList.add("gated");
+  document.getElementById("gateSkip").onclick = function () {
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    gate.hidden = true; document.documentElement.classList.remove("gated");
+  };
+})();
+</script>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="mk-comet" viewBox="0 0 24 24"><circle cx="16.5" cy="7.5" r="3" class="fill"/><path d="M14.3 9.7 4 20M15.2 10.6 7.5 21M13.4 8.8 3 17"/></symbol>
@@ -33,6 +57,7 @@
     <a href="#campaign" data-page="campaign">Campaign</a><a href="#warbands" data-page="warbands">Warbands</a><a href="#house-rules" data-page="house-rules">House rules</a><a href="#weather" data-page="weather">Weather</a>
   </nav>
   <div class="row">
+    <a class="btn" id="miroLink" href="#" target="_blank" rel="noopener">Miro board</a>
     <button class="btn" id="settingsBtn" type="button" hidden>Campaign settings</button>
     <button class="btn" id="lockBtn" type="button" hidden>Unlock editing</button>
     <button class="btn primary" id="newGameBtn" type="button">Log a game</button>
@@ -308,11 +333,11 @@
 <datalist id="factions"><option>Mercenaries (Reikland)</option><option>Mercenaries (Middenheim)</option><option>Mercenaries (Marienburg)</option><option>Witch Hunters</option><option>Sisters of Sigmar</option><option>Undead</option><option>Cult of the Possessed</option><option>Skaven</option><option>Orcs &amp; Goblins</option><option>Dwarf Treasure Hunters</option><option>Beastmen Raiders</option></datalist>
 <datalist id="scenarios"><option>Defend the Find</option><option>Skirmish</option><option>Wyrdstone Hunt</option><option>Breakthrough</option><option>Street Fight</option><option>Chance Encounter</option><option>Hidden Treasure</option><option>Occupy</option><option>Surprise Attack</option><option>Spawn Hunting</option><option>Traces to Empire</option></datalist>
 
-<script src="data/config.js?v=9"></script>
 <script src="data/districts.js?v=9"></script>
 <script src="data/campaign.js?v=9"></script>
 <script src="data/rosters.js?v=13"></script>
 <script src="app.js?v=11"></script>
+<script>document.getElementById("miroLink").href = (window.CONFIG || {}).miroUrl || "#";</script>
 <!-- Visit counts on wiedzmin.goatcounter.com, listed as /spoils-of-the-fall so they don't mix with dlugobrody.eu's own front page. -->
 <script>window.goatcounter = { path: function (p) { var path = location.pathname; return "/spoils-of-the-fall" + (path === "/" ? "" : path); } };</script>
 <script data-goatcounter="https://wiedzmin.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

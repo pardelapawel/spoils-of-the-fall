@@ -272,3 +272,14 @@ table.plain .num{text-align:right}
   .fighter dl{gap:3px 6px}
   .eyebrow,.mini .d,th,.game .line1,.roster h4{font-size:.8rem}
 }
+
+/* gate: send people to the Miro board first */
+html.gated{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at center,rgba(29,32,38,.97),rgba(20,22,26,.99))}
+.gate[hidden]{display:none}
+.gate-card{max-width:440px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.gate-card h2{font-family:var(--f-display);font-size:2rem;margin:0;color:var(--bone)}
+.gate-card p{color:var(--dust);margin:0 0 6px;line-height:1.5}
+.btn.big{padding:12px 26px;font-size:1.1rem}
+.gate-skip{background:none;border:0;color:var(--dust);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem;padding:6px}
+.gate-skip:hover{color:var(--bone)}
